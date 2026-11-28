@@ -1,0 +1,14 @@
+{
+  "products": [
+    {
+      "name": "Sabonete de Açai",
+      "price": 25.9,
+      "description": "Sabonete artesanal com extrato de açai",
+      "image": "/uploads/test.jpg",
+      "id": 1,
+      "createdAt": "2026-11-28T21:15:06.820Z",
+      "updatedAt": "2026-11-28T21:15:06.820Z"
+    }
+  ],
+  "nextId": 2
+}

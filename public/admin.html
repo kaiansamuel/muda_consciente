@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - MUDA Consciente</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <style>
+    :root {
+      --bone: #f4f0e6;
+      --bone-2: #ece6d7;
+      --stone: #cdbfa6;
+      --stone-d: #a9997d;
+      --gold: #b89b5e;
+      --jade: #f4f0e6;
+      --jade-2: #3a14a31;
+      --jade-d: #86a074;
+      --ink: #23271f;
+      --ink-2: #41463a;
+    }
+    body {
+      background-color: var(--bone);
+      color: var(--ink);
+      font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    }
+    .serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+    .hide { display: none !important; }
+    .fade-in { animation: fadeIn 0.3s ease-in; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Login Screen -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white p-8 rounded-lg shadow-lg max-w-md w-full">
+      <h1 class="serif text-3xl text-center mb-2">MUDA Consciente</h1>
+      <p class="text-center text-gray-600 mb-6">Área Administrativa</p>
+      <form id="login-form">
+        <div class="mb-4">
+          <label class="block text-sm font-medium mb-2">Senha</label>
+          <input type="password" id="password" required
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#b89b5e] focus:border-transparent outline-none">
+        </div>
+        <button type="submit"
+          class="w-full bg-[#b89b5e] text-white py-2 px-4 rounded-lg hover:bg-[#a9997d] transition-colors">
+          Entrar
+        </button>
+        <p id="login-error" class="text-red-600 text-sm mt-3 text-center hide"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="admin-panel" class="hide">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+        <h1 class="serif text-2xl">Admin - MUDA Consciente</h1>
+        <div class="flex items-center gap-4">
+          <a href="/" class="text-sm hover:underline">Ver Site</a>
+          <button id="logout-btn" class="text-sm text-red-600 hover:underline">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      <!-- Products List -->
+      <section id="products-section">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="serif text-2xl">Produtos</h2>
+          <button id="add-product-btn" class="bg-[#b89b5e] text-white px-4 py-2 rounded-lg hover:bg-[#a9997d] transition-colors">
+            + Novo Produto
+          </button>
+        </div>
+        
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Products will be loaded here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="text-center py-12 text-gray-500 hide">
+          <p class="text-lg">Nenhum produto cadastrado</p>
+          <p class="text-sm">Clique em "Novo Produto" para começar</p>
+        </div>
+      </section>
+
+      <!-- Product Form Modal -->
+      <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hide z-50">
+        <div class="bg-white rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto">
+          <div class="p-6">
+            <h3 id="modal-title" class="serif text-2xl mb-6">Novo Produto</h3>
+            <form id="product-form">
+              <input type="hidden" id="product-id">
+              
+              <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">Nome do Produto *</label>
+                <input type="text" id="product-name" required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#b89b5e] focus:border-transparent outline-none">
+              </div>
+
+              <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">Preço *</label>
+                <input type="number" id="product-price" step="0.01" min="0" required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#b89b5e] focus:border-transparent outline-none">
+              </div>
+
+              <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">Descrição</label>
+                <textarea id="product-description" rows="3"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#b89b5e] focus:border-transparent outline-none"></textarea>
+              </div>
+
+              <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">Imagem</label>
+                <div id="image-preview" class="mb-2 hide">
+                  <img id="preview-img" src="" alt="Preview" class="max-h-32 rounded-lg">
+                </div>
+                <input type="file" id="product-image-file" accept="image/*" class="mb-2">
+                <input type="hidden" id="product-image">
+                <p class="text-xs text-gray-500">Ou insira a URL da imagem:</p>
+                <input type="text" id="product-image-url" placeholder="https://..."
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#b89b5e] focus:border-transparent outline-none mt-1">
+              </div>
+
+              <div class="flex gap-3">
+                <button type="submit" id="submit-btn"
+                  class="flex-1 bg-[#b89b5e] text-white py-2 px-4 rounded-lg hover:bg-[#a9997d] transition-colors">
+                  Salvar
+                </button>
+                <button type="button" id="cancel-btn"
+                  class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
