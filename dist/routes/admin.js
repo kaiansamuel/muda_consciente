@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
+const auth_1 = require("../middleware/auth");
 const router = (0, express_1.Router)();
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'muda123';
 // POST /api/admin/login - Autentica o admin
 router.post('/login', (req, res) => {
     const { password } = req.body;
@@ -10,11 +10,12 @@ router.post('/login', (req, res) => {
         res.status(400).json({ error: 'Senha é obrigatória' });
         return;
     }
-    if (password === ADMIN_PASSWORD) {
+    const adminPassword = (0, auth_1.getAdminPassword)();
+    if (password === adminPassword) {
         res.json({
             success: true,
-            token: ADMIN_PASSWORD,
-            message: 'Login realizado com sucesso'
+            token: adminPassword,
+            message: 'Login realizado com sucesso',
         });
         return;
     }

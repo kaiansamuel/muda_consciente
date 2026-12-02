@@ -1,7 +1,9 @@
-import { Request, Response, NextFunction } from 'express';
+import { Response, NextFunction } from 'express';
 import { AuthRequest } from '../types';
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'muda123';
+export function getAdminPassword(): string {
+  return process.env.ADMIN_PASSWORD || 'muda123';
+}
 
 export function authMiddleware(
   req: AuthRequest,
@@ -17,7 +19,7 @@ export function authMiddleware(
 
   const token = authHeader.substring(7);
 
-  if (token !== ADMIN_PASSWORD) {
+  if (token !== getAdminPassword()) {
     res.status(401).json({ error: 'Token inválido' });
     return;
   }

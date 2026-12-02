@@ -1,8 +1,7 @@
 import { Router, Response } from 'express';
+import { getAdminPassword } from '../middleware/auth';
 
 const router = Router();
-
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'muda123';
 
 // POST /api/admin/login - Autentica o admin
 router.post('/login', (req, res: Response) => {
@@ -13,11 +12,13 @@ router.post('/login', (req, res: Response) => {
     return;
   }
 
-  if (password === ADMIN_PASSWORD) {
-    res.json({ 
-      success: true, 
-      token: ADMIN_PASSWORD,
-      message: 'Login realizado com sucesso' 
+  const adminPassword = getAdminPassword();
+
+  if (password === adminPassword) {
+    res.json({
+      success: true,
+      token: adminPassword,
+      message: 'Login realizado com sucesso',
     });
     return;
   }
